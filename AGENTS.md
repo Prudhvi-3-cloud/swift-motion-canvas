@@ -52,3 +52,9 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Architecture
+
+- App-wide state (theme, strategy, documents, conversations) lives in `src/lib/app-store.tsx` context; no backend yet, so nothing is fabricated.
+- Animations use `motion` with the shared `fastSpring` in `src/components/app-shell.tsx`; keep transitions transform/opacity-based for low latency.
+- Route changes animate entry only (no exit), since the shared Outlet would render the new page twice during an exit.
